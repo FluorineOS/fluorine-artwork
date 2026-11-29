@@ -136,6 +136,16 @@ ICONS = {
             rect("primary", 15, 15.5, 3, 3, 1.5),
         ],
     ),
+    # Sync: two circulation arrows, the return path in lime.
+    "flr-sync": (
+        "apps",
+        [
+            path("primary", "M4.5 12 a7.5 7.5 0 0 1 12.8-5.3", 1.5),
+            polyline("accent", "17.5,3.5 17.5,8 13,8", 2),
+            path("primary", "M19.5 12 a7.5 7.5 0 0 1-12.8 5.3", 1.5),
+            polyline("accent", "6.5,20.5 6.5,16 11,16", 2),
+        ],
+    ),
     # System doctor: a shield with a lime medical cross.
     "flr-doctor": (
         "apps",
