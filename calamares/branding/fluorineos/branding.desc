@@ -12,9 +12,9 @@ strings:
   shortVersionedName: FluorineOS 0.4.0
   bootloaderEntryName: FluorineOS
   productUrl:         https://github.com/FluorineOS
-  supportUrl:         https://github.com/FluorineOS
+  supportUrl:         https://github.com/FluorineOS/fluorine/tree/main/docs
   knownIssuesUrl:     https://github.com/FluorineOS/fluorine/issues
-  releaseNotesUrl:    https://github.com/FluorineOS/fluorine/releases/tag/v0.4.0
+  releaseNotesUrl:    https://github.com/FluorineOS/fluorine/releases/latest
 
 images:
   productLogo:        logo.svg
