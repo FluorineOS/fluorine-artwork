@@ -1,3 +1,15 @@
+fluorine-artwork (0.8.1) trixie; urgency=medium
+
+  * Add the missing flr-sync application icon, so the Sync launcher no longer
+    borrows the system menu glyph. Both the full-color and symbolic variants
+    follow the existing 24x24 grid and stroke weights.
+  * Point Calamares support at the documentation tree and release notes at the
+    latest release instead of a fixed build-tree tag.
+  * Remove the hardcoded OS version from the fastfetch configuration so the
+    module reports the running system.
+
+ -- gowthvm <gowthamgkofficial@gmail.com>  Sun, 29 Nov 2026 12:00:00 +0530
+
 fluorine-artwork (0.8.0) trixie; urgency=medium
 
   * Add the Fluorine icon theme under /usr/share/icons/Fluorine, a geometric
