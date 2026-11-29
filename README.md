@@ -105,7 +105,7 @@ Requires `dpkg-dev`, `debhelper`, and `librsvg2-bin` on Debian 13 `amd64`.
 git clone https://github.com/FluorineOS/fluorine-artwork.git
 cd fluorine-artwork
 dpkg-buildpackage -us -uc -b
-dpkg-deb -c ../fluorine-artwork_0.8.0_all.deb
+dpkg-deb -c ../fluorine-artwork_0.8.1_all.deb
 ```
 
 The built `.deb` is placed in the parent directory.
