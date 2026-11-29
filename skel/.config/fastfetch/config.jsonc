@@ -1,4 +1,4 @@
-// fastfetch configuration for FluorineOS 0.0.1
+// fastfetch configuration for FluorineOS
 // Keys: #B4F03A (reactive lime), Values: #E2E8F0 (primary text)
 // Plain ASCII only. No emojis.
 {
@@ -26,8 +26,7 @@
     {
       "type": "os",
       "key": "OS",
-      "keyColor": "38;2;180;240;58",
-      "format": "FluorineOS 0.0.1"
+      "keyColor": "38;2;180;240;58"
     },
     {
       "type": "kernel",
