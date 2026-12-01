@@ -18,19 +18,19 @@ Window.SetBackgroundBottomColor (0, 0, 0);
 screen_width  = Window.GetWidth  ();
 screen_height = Window.GetHeight ();
 
-// ---- Hexagonal emblem -------------------------------------------------------
-emblem_size = screen_height / 4;
-if (emblem_size < 96)  { emblem_size = 96; }
-if (emblem_size > 224) { emblem_size = 224; }
+// ---- FluorineOS logo ---------------------------------------------------------
+logo_size = screen_height / 4;
+if (logo_size < 96)  { logo_size = 96; }
+if (logo_size > 224) { logo_size = 224; }
 
-emblem_offset = emblem_size / 2;
+logo_offset = logo_size / 2;
 
-emblem_image  = Image ("emblem.png").Scale (emblem_size, emblem_size);
-emblem_sprite = Sprite ();
-emblem_sprite.SetImage (emblem_image);
-emblem_sprite.SetX (screen_width / 2 - emblem_offset);
-emblem_sprite.SetY (screen_height / 2 - emblem_offset - 48);
-emblem_sprite.SetZ (10);
+logo_image  = Image ("emblem.png").Scale (logo_size, logo_size);
+logo_sprite = Sprite ();
+logo_sprite.SetImage (logo_image);
+logo_sprite.SetX (screen_width / 2 - logo_offset);
+logo_sprite.SetY (screen_height / 2 - logo_offset - 48);
+logo_sprite.SetZ (10);
 
 // ---- Progress bar -----------------------------------------------------------
 bar_width  = 320;
@@ -109,7 +109,7 @@ fun display_normal_callback () {
 Plymouth.SetDisplayNormalFunction (display_normal_callback);
 
 fun quit_callback () {
-    emblem_sprite.SetOpacity (0);
+    logo_sprite.SetOpacity (0);
     track_sprite.SetOpacity (0);
     fill_sprite.SetOpacity (0);
     password_label_sprite.SetOpacity (0);

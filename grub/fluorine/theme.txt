@@ -10,9 +10,17 @@
 desktop-color: "#000000"
 title-text: ""
 
++ image {
+    file = "fluorine-banner.png"
+    left = 25%
+    top = 2%
+    width = 50%
+    height = 25%
+}
+
 + boot_menu {
     left = 15%
-    top = 30%
+    top = 34%
     width = 70%
     height = 40%
 
