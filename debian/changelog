@@ -1,3 +1,10 @@
+fluorine-artwork (0.8.4) trixie; urgency=medium
+
+  * Apply square, shadow-free GTK surfaces and align the Calamares type and
+    focus states with the AMOLED Void design system.
+
+ -- gowthvm <gowthamgkofficial@gmail.com>  Tue, 01 Dec 2026 22:12:17 +0530
+
 fluorine-artwork (0.8.3) trixie; urgency=medium
 
   * Replace the Plymouth emblem with the official website logo and use the

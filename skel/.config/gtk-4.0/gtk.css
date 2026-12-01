@@ -5,6 +5,12 @@
  * Selection uses deep moss, never the lime accent.
  */
 
+* {
+    border-radius: 2px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
 @define-color accent_color #b4f03a;
 @define-color accent_bg_color #b4f03a;
 @define-color accent_fg_color #000000;

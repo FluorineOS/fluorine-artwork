@@ -20,7 +20,7 @@
 /* ---- Global ---------------------------------------------------------------- */
 
 * {
-    font-family: "Inter", "Noto Sans", sans-serif;
+    font-family: "Space Grotesk", sans-serif;
     font-size: 11pt;
     color: #e2e8f0;
     background-color: transparent;
@@ -44,7 +44,7 @@ QDialog {
 
 #sidebarApp {
     background-color: #0a0d10;
-    border-right: 1px solid #1c2229;
+    border-right: 2px solid #1c2229;
 }
 
 #sidebarMenuApp {
@@ -57,7 +57,7 @@ QDialog {
 QFrame,
 QGroupBox {
     background-color: #0a0d10;
-    border: 1px solid #1c2229;
+    border: 2px solid #1c2229;
     border-radius: 0px;
 }
 
@@ -73,7 +73,7 @@ QGroupBox::title {
 QPushButton {
     background-color: #0a0d10;
     color: #e2e8f0;
-    border: 1px solid #1c2229;
+    border: 2px solid #1c2229;
     border-radius: 0px;
     padding: 8px 16px;
     font-size: 11pt;
@@ -107,7 +107,7 @@ QPushButton#installButton,
 QPushButton#finishButton {
     background-color: #b4f03a;
     color: #000000;
-    border: 1px solid #b4f03a;
+    border: 2px solid #b4f03a;
     font-weight: 600;
 }
 
@@ -139,14 +139,14 @@ QPushButton#finishButton:disabled {
 QPushButton#backButton {
     background-color: #0a0d10;
     color: #e2e8f0;
-    border: 1px solid #1c2229;
+    border: 2px solid #1c2229;
 }
 
 /* Cancel button */
 QPushButton#cancelButton {
     background-color: #0a0d10;
     color: #6e7681;
-    border: 1px solid #1c2229;
+    border: 2px solid #1c2229;
 }
 
 QPushButton#cancelButton:hover {
@@ -164,7 +164,7 @@ QDoubleSpinBox,
 QComboBox {
     background-color: #000000;
     color: #e2e8f0;
-    border: 1px solid #1c2229;
+    border: 2px solid #1c2229;
     border-radius: 0px;
     padding: 6px 10px;
     selection-background-color: #2a3812;
@@ -197,7 +197,7 @@ QComboBox::drop-down {
 
 QComboBox QAbstractItemView {
     background-color: #0a0d10;
-    border: 1px solid #1c2229;
+    border: 2px solid #1c2229;
     selection-background-color: #2a3812;
     selection-color: #e2e8f0;
     color: #e2e8f0;
@@ -214,7 +214,7 @@ QLabel {
 
 QLabel#label_title,
 QLabel#mainText {
-    color: #b4f03a;
+    color: #e2e8f0;
     font-size: 18pt;
     font-weight: 700;
 }
@@ -248,7 +248,7 @@ QTreeView,
 QTableView {
     background-color: #000000;
     color: #e2e8f0;
-    border: 1px solid #1c2229;
+    border: 2px solid #1c2229;
     alternate-background-color: #0a0d10;
     selection-background-color: #2a3812;
     selection-color: #e2e8f0;
@@ -273,7 +273,7 @@ QHeaderView::section {
     background-color: #0a0d10;
     color: #6e7681;
     border: none;
-    border-bottom: 1px solid #1c2229;
+    border-bottom: 2px solid #1c2229;
     padding: 4px 8px;
     font-size: 10pt;
     text-transform: uppercase;
@@ -339,7 +339,7 @@ QCheckBox::indicator,
 QRadioButton::indicator {
     width: 14px;
     height: 14px;
-    border: 1px solid #1c2229;
+    border: 2px solid #1c2229;
     background-color: #000000;
     border-radius: 0px;
 }
@@ -355,6 +355,16 @@ QRadioButton::indicator:hover {
     border-color: #b4f03a;
 }
 
+QCheckBox:focus,
+QRadioButton:focus {
+    color: #b4f03a;
+}
+
+QCheckBox:focus::indicator,
+QRadioButton:focus::indicator {
+    border: 2px solid #b4f03a;
+}
+
 QCheckBox:disabled,
 QRadioButton:disabled {
     color: #6e7681;
@@ -365,7 +375,7 @@ QRadioButton:disabled {
 QToolTip {
     background-color: #0a0d10;
     color: #e2e8f0;
-    border: 1px solid #1c2229;
+    border: 2px solid #1c2229;
     padding: 4px 8px;
     border-radius: 0px;
 }
@@ -374,14 +384,14 @@ QToolTip {
 
 QTabWidget::pane {
     background-color: #0a0d10;
-    border: 1px solid #1c2229;
+    border: 2px solid #1c2229;
     border-radius: 0px;
 }
 
 QTabBar::tab {
     background-color: #000000;
     color: #6e7681;
-    border: 1px solid #1c2229;
+    border: 2px solid #1c2229;
     border-bottom: none;
     padding: 6px 16px;
     border-radius: 0px;
@@ -408,7 +418,7 @@ QSplitter::handle {
 QMenuBar {
     background-color: #0a0d10;
     color: #e2e8f0;
-    border-bottom: 1px solid #1c2229;
+    border-bottom: 2px solid #1c2229;
 }
 
 QMenuBar::item:selected {
@@ -419,7 +429,7 @@ QMenuBar::item:selected {
 QMenu {
     background-color: #0a0d10;
     color: #e2e8f0;
-    border: 1px solid #1c2229;
+    border: 2px solid #1c2229;
 }
 
 QMenu::item:selected {
