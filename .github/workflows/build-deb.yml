@@ -38,6 +38,8 @@ jobs:
             build-essential \
             debhelper \
             dpkg-dev \
+            gtk-update-icon-cache \
+            librsvg2-bin \
             shellcheck
 
       - name: Lint the shell scripts
