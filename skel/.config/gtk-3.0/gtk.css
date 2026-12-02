@@ -42,6 +42,12 @@
 @define-color theme_base_color #000000;
 @define-color theme_selected_bg_color #2a3812;
 @define-color theme_selected_fg_color #e2e8f0;
+@define-color theme_unfocused_selected_bg_color #2a3812;
+@define-color theme_unfocused_selected_fg_color #e2e8f0;
+@define-color selected_bg_color #2a3812;
+@define-color selected_fg_color #e2e8f0;
+@define-color selection_bg_color #2a3812;
+@define-color selection_fg_color #e2e8f0;
 @define-color insensitive_fg_color #8b949e;
 @define-color insensitive_bg_color #0a0d10;
 
@@ -81,4 +87,29 @@ radiobutton:focus,
 switch:focus {
     outline: 1px solid #b4f03a;
     outline-offset: 1px;
+}
+
+/* Adwaita's selected-row blue is not covered by the palette names above in
+ * every widget. Thunar's places sidebar and the file views must use moss, not
+ * the upstream accent. */
+row:selected,
+.view:selected,
+treeview.view:selected,
+iconview:selected,
+flowboxchild:selected,
+placessidebar row:selected,
+.navigation-sidebar row:selected {
+    background-color: #2a3812;
+    color: #e2e8f0;
+}
+
+row:selected:focus,
+.view:selected:focus,
+treeview.view:selected:focus,
+iconview:selected:focus,
+flowboxchild:selected:focus,
+placessidebar row:selected:focus,
+.navigation-sidebar row:selected:focus {
+    background-color: #2a3812;
+    color: #e2e8f0;
 }

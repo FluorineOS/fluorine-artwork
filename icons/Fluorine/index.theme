@@ -3,7 +3,7 @@ Name=Fluorine
 Comment=Geometric system icons for FluorineOS
 Inherits=Adwaita,hicolor
 Example=flr-ctl
-Directories=scalable/actions,scalable/apps,scalable/status
+Directories=scalable/actions,scalable/apps,scalable/places,scalable/status
 
 [scalable/actions]
 Context=Actions
@@ -14,6 +14,13 @@ Type=Scalable
 
 [scalable/apps]
 Context=Applications
+Size=24
+MinSize=16
+MaxSize=512
+Type=Scalable
+
+[scalable/places]
+Context=Places
 Size=24
 MinSize=16
 MaxSize=512

@@ -451,6 +451,52 @@ ICONS = {
             line("accent", 7, 12, 17, 12, 2),
         ],
     ),
+    # Places: one folder silhouette with a lime tab. Thunar and GTK file
+    # choosers resolve most of their sidebar and content icons through the
+    # places context, so these names must exist to avoid Adwaita's blue set.
+    "folder": (
+        "places",
+        [
+            path("primary", "M3.5 7 H9.5 L11.5 9 H20.5 V18.5 H3.5 Z", 1.5),
+            line("accent", 3.5, 7, 9.5, 7, 2),
+        ],
+    ),
+    # Home: a square house with a lime door.
+    "home": (
+        "places",
+        [
+            path("primary", "M4.5 11 L12 4 L19.5 11 V19.5 H4.5 Z", 1.5),
+            rect("accent", 10.5, 14.5, 3, 5),
+        ],
+    ),
+    # Trash: a square can with a lime lid line.
+    "user-trash": (
+        "places",
+        [
+            path("primary", "M5.5 6.5 H18.5 L17.5 20.5 H6.5 Z", 1.5),
+            line("accent", 3.5, 6.5, 20.5, 6.5, 2),
+            line("primary", 9, 3.5, 15, 3.5, 1.5),
+        ],
+    ),
+    # Network: a globe with one lime latitude.
+    "network-workgroup": (
+        "places",
+        [
+            circle("primary", 12, 12, 8.5, 1.5),
+            line("primary", 12, 3.5, 12, 20.5, 1.5),
+            path("primary", "M5 8.5 C8 10 16 10 19 8.5", 1.5),
+            line("accent", 4.5, 15, 19.5, 15, 2),
+        ],
+    ),
+    # Drive: a hard-disk slab with a lime activity slot.
+    "drive-harddisk": (
+        "places",
+        [
+            rect("primary", 3.5, 6.5, 17, 11, 1.5),
+            line("accent", 6.5, 12, 17.5, 12, 2),
+            line("primary", 6.5, 15, 6.5, 15.01, 2),
+        ],
+    ),
     # Accessibility: a person with open arms. Used as a symbolic row glyph.
     "accessibility": (
         "actions",
@@ -477,7 +523,7 @@ Name=Fluorine
 Comment=Geometric system icons for FluorineOS
 Inherits=Adwaita,hicolor
 Example=flr-ctl
-Directories=scalable/actions,scalable/apps,scalable/status
+Directories=scalable/actions,scalable/apps,scalable/places,scalable/status
 
 [scalable/actions]
 Context=Actions
@@ -488,6 +534,13 @@ Type=Scalable
 
 [scalable/apps]
 Context=Applications
+Size=24
+MinSize=16
+MaxSize=512
+Type=Scalable
+
+[scalable/places]
+Context=Places
 Size=24
 MinSize=16
 MaxSize=512
@@ -587,6 +640,19 @@ def write_aliases():
         "actions/input-keyboard.svg": "actions/flr-keys.svg",
         "actions/preferences-desktop-accessibility.svg": "actions/accessibility.svg",
         "status/preferences-system-notifications.svg": "status/notifications.svg",
+        # Places names used by Thunar's sidebar, content view, and file choosers.
+        "places/user-home.svg": "places/home.svg",
+        "places/user-desktop.svg": "places/folder.svg",
+        "places/folder-documents.svg": "places/folder.svg",
+        "places/folder-download.svg": "places/folder.svg",
+        "places/folder-downloads.svg": "places/folder.svg",
+        "places/folder-music.svg": "places/folder.svg",
+        "places/folder-pictures.svg": "places/folder.svg",
+        "places/folder-publicshare.svg": "places/folder.svg",
+        "places/folder-templates.svg": "places/folder.svg",
+        "places/folder-videos.svg": "places/folder.svg",
+        "places/computer.svg": "places/drive-harddisk.svg",
+        "places/user-trash-full.svg": "places/user-trash.svg",
     }
     for destination, source in aliases.items():
         source_path = THEME / "scalable" / source
@@ -600,7 +666,7 @@ def write_aliases():
 
 
 def main():
-    for directory in ("actions", "apps", "status"):
+    for directory in ("actions", "apps", "places", "status"):
         (THEME / "scalable" / directory).mkdir(parents=True, exist_ok=True)
 
     for name, (directory, elements) in ICONS.items():
