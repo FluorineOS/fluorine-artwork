@@ -1,3 +1,16 @@
+fluorine-artwork (0.9.3) trixie; urgency=medium
+
+  * Add theme/tokens.css and theme/tokens.json as the single semantic source
+    for the eleven surface colours, the 2px focus ring, and the motion scale.
+    GTK 3 and GTK 4 import the token file instead of repeating hex literals.
+  * Raise keyboard focus to a 2px accent ring with a 2px offset across entries,
+    buttons, switches, scales, menus, notebook tabs, and sidebar rows. The
+    previous 1px outline was too easy to lose on the black canvas.
+  * Make the GTK 4 animation default explicit, matching GTK 3 and the
+    reduced-motion contract that flr-config applies.
+
+ -- gowthvm <gowthamgkofficial@gmail.com>  Wed, 02 Dec 2026 23:20:00 +0530
+
 fluorine-artwork (0.9.2) trixie; urgency=medium
 
   * Add the places context: folder, home, trash, network and drive glyphs.

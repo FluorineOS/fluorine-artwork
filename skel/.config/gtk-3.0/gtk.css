@@ -1,9 +1,12 @@
-/* FluorineOS AMOLED Void palette for GTK 3 and GTK 4.
+/* FluorineOS AMOLED Void palette for GTK 3.
  *
- * Adwaita provides the widget geometry; these definitions replace its accent
- * and surface colors so GTK applications match the rest of the desktop.
+ * Every colour comes from ../fluorine/tokens.css, the one token file the
+ * desktop imports. Adwaita still supplies widget geometry; these definitions
+ * replace its accent and surfaces so GTK applications match the shell.
  * Selection uses deep moss, never the lime accent.
  */
+
+@import url("../fluorine/tokens.css");
 
 * {
     border-radius: 0;
@@ -11,82 +14,93 @@
     text-shadow: none;
 }
 
-@define-color tooltip_bg_color #0a0d10;
-@define-color tooltip_fg_color #e2e8f0;
-@define-color headerbar_backdrop_color #0a0d10;
+@define-color tooltip_bg_color @flr_carbon;
+@define-color tooltip_fg_color @flr_text;
+@define-color headerbar_backdrop_color @flr_carbon;
 
-@define-color accent_color #b4f03a;
-@define-color accent_bg_color #b4f03a;
-@define-color accent_fg_color #000000;
+@define-color accent_color @flr_accent;
+@define-color accent_bg_color @flr_accent;
+@define-color accent_fg_color @flr_accent_ink;
 
-@define-color window_bg_color #000000;
-@define-color window_fg_color #e2e8f0;
-@define-color view_bg_color #000000;
-@define-color view_fg_color #e2e8f0;
-@define-color headerbar_bg_color #0a0d10;
-@define-color headerbar_fg_color #e2e8f0;
-@define-color headerbar_border_color #1c2229;
-@define-color popover_bg_color #0a0d10;
-@define-color popover_fg_color #e2e8f0;
-@define-color card_bg_color #0a0d10;
-@define-color card_fg_color #e2e8f0;
-@define-color sidebar_bg_color #0a0d10;
-@define-color sidebar_fg_color #e2e8f0;
+@define-color window_bg_color @flr_canvas;
+@define-color window_fg_color @flr_text;
+@define-color view_bg_color @flr_canvas;
+@define-color view_fg_color @flr_text;
+@define-color headerbar_bg_color @flr_carbon;
+@define-color headerbar_fg_color @flr_text;
+@define-color headerbar_border_color @flr_hairline;
+@define-color popover_bg_color @flr_carbon;
+@define-color popover_fg_color @flr_text;
+@define-color card_bg_color @flr_carbon;
+@define-color card_fg_color @flr_text;
+@define-color sidebar_bg_color @flr_carbon;
+@define-color sidebar_fg_color @flr_text;
 
-@define-color borders #1c2229;
-@define-color unfocused_borders #1c2229;
+@define-color borders @flr_hairline;
+@define-color unfocused_borders @flr_hairline;
 
-@define-color theme_fg_color #e2e8f0;
-@define-color theme_text_color #e2e8f0;
-@define-color theme_bg_color #000000;
-@define-color theme_base_color #000000;
-@define-color theme_selected_bg_color #2a3812;
-@define-color theme_selected_fg_color #e2e8f0;
-@define-color theme_unfocused_selected_bg_color #2a3812;
-@define-color theme_unfocused_selected_fg_color #e2e8f0;
-@define-color selected_bg_color #2a3812;
-@define-color selected_fg_color #e2e8f0;
-@define-color selection_bg_color #2a3812;
-@define-color selection_fg_color #e2e8f0;
-@define-color insensitive_fg_color #8b949e;
-@define-color insensitive_bg_color #0a0d10;
+@define-color theme_fg_color @flr_text;
+@define-color theme_text_color @flr_text;
+@define-color theme_bg_color @flr_canvas;
+@define-color theme_base_color @flr_canvas;
+@define-color theme_selected_bg_color @flr_moss;
+@define-color theme_selected_fg_color @flr_text;
+@define-color theme_unfocused_selected_bg_color @flr_moss;
+@define-color theme_unfocused_selected_fg_color @flr_text;
+@define-color selected_bg_color @flr_moss;
+@define-color selected_fg_color @flr_text;
+@define-color selection_bg_color @flr_moss;
+@define-color selection_fg_color @flr_text;
+@define-color insensitive_fg_color @flr_muted;
+@define-color insensitive_bg_color @flr_carbon;
 
-@define-color success_color #3fb950;
-@define-color warning_color #d29922;
-@define-color error_color #f85149;
+@define-color success_color @flr_success;
+@define-color warning_color @flr_warning;
+@define-color error_color @flr_error;
 
 /* Shell surfaces. Adwaita supplies widget behaviour; these rules keep the
  * chrome geometry on the same square, hairline system as the compositor. */
 headerbar {
-    background-color: #0a0d10;
-    border-bottom: 1px solid #1c2229;
+    background-color: @flr_carbon;
+    border-bottom: 1px solid @flr_hairline;
     box-shadow: none;
 }
 
 headerbar:backdrop {
-    background-color: #0a0d10;
+    background-color: @flr_carbon;
 }
 
 tooltip {
-    background-color: #0a0d10;
-    color: #e2e8f0;
-    border: 1px solid #1c2229;
+    background-color: @flr_carbon;
+    color: @flr_text;
+    border: 1px solid @flr_hairline;
     padding: 4px 8px;
 }
 
 popover > contents {
-    background-color: #0a0d10;
-    border: 1px solid #1c2229;
+    background-color: @flr_carbon;
+    border: 1px solid @flr_hairline;
 }
 
+/* Focus is a 2px accent ring, the same weight as the compositor's active
+ * border. The ring is never the only signal: the widget also keeps its
+ * selected fill or active underline. */
 entry:focus,
 spinbutton:focus,
 button:focus,
 checkbutton:focus,
 radiobutton:focus,
-switch:focus {
-    outline: 1px solid #b4f03a;
-    outline-offset: 1px;
+switch:focus,
+scale:focus,
+menuitem:focus,
+notebook tab:focus,
+placessidebar row:focus,
+.navigation-sidebar row:focus,
+flowboxchild:focus,
+iconview:focus,
+treeview.view:focus {
+    outline: 2px solid @flr_accent;
+    outline-offset: 2px;
 }
 
 /* Adwaita's selected-row blue is not covered by the palette names above in
@@ -99,8 +113,8 @@ iconview:selected,
 flowboxchild:selected,
 placessidebar row:selected,
 .navigation-sidebar row:selected {
-    background-color: #2a3812;
-    color: #e2e8f0;
+    background-color: @flr_moss;
+    color: @flr_text;
 }
 
 row:selected:focus,
@@ -110,6 +124,6 @@ iconview:selected:focus,
 flowboxchild:selected:focus,
 placessidebar row:selected:focus,
 .navigation-sidebar row:selected:focus {
-    background-color: #2a3812;
-    color: #e2e8f0;
+    background-color: @flr_moss;
+    color: @flr_text;
 }

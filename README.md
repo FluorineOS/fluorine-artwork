@@ -18,6 +18,8 @@ Calamares branding, and GTK, Qt, and gsettings defaults.
 | `/usr/share/plymouth/themes/fluorine/` | Plymouth boot splash |
 | `/usr/share/grub/themes/fluorine/` | GRUB2 boot menu theme |
 | `/usr/share/fastfetch/` | fastfetch configuration and logo |
+| `/usr/share/fluorineos/theme/tokens.json` | Machine-readable colour, geometry, type and motion tokens |
+| `/etc/skel/.config/fluorine/tokens.css` | The single semantic colour file imported by GTK, Waybar, SwayNC and the Flr applications |
 | `/usr/share/calamares/branding/fluorineos/` | Calamares branding and stylesheet |
 | `/etc/skel/.config/gtk-3.0/` | GTK 3 defaults |
 | `/etc/skel/.config/gtk-4.0/` | GTK 4 defaults |
@@ -44,9 +46,22 @@ blanket replacement: the names in `tools/generate-icons.py` are the ones the
 image's own desktop entries and Settings rows request, including the reverse-DNS
 spellings and generic role names listed in `write_aliases()`.
 
-Run `python3 tests/design-system-test.py` after changing an icon, a theme file,
-or a toolkit setting. It regenerates the icons in a temporary directory and fails
-if the committed artwork, the index, or the GTK/Qt configuration drifts.
+## Token layer
+
+`theme/tokens.css` is the only definition of the eleven surface colours. It is
+installed to `~/.config/fluorine/tokens.css` and imported by the GTK 3, GTK 4,
+Waybar and SwayNC stylesheets, and by the three Flr applications. Fuzzel,
+Hyprland, hyprlock, Kitty and Qt use the same values in formats that cannot
+import CSS; `theme/tokens.json` is their machine-readable mirror and is checked
+by the desktop contract.
+
+Focused controls use a 2px accent ring, not a 1px outline. Reduced motion is
+applied by `flr-config` to GTK 3, GTK 4 and SwayNC as well as Hyprland.
+
+Run `python3 tests/design-system-test.py` after changing an icon, a token, a
+theme file, or a toolkit setting. It regenerates the icons in a temporary
+directory and fails if the committed artwork, the index, the token mirror, or the
+GTK/Qt configuration drifts.
 
 ## Install
 

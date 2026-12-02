@@ -13,6 +13,7 @@ Run from the repository root:
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 import sys
 import tempfile
@@ -189,17 +190,51 @@ def check_index() -> None:
         check(directory in index, f"index.theme is missing {directory}")
 
 
+def check_tokens() -> None:
+    tokens = json.loads((ROOT / "theme" / "tokens.json").read_text())
+    css = (ROOT / "theme" / "tokens.css").read_text()
+
+    for group in ("color", "geometry", "type", "motion"):
+        check(group in tokens, f"tokens.json: {group} group is missing")
+
+    for name, value in tokens["color"].items():
+        check(f"@define-color flr_{name} {value};" in css,
+              f"tokens.css: flr_{name} does not match tokens.json")
+
+    # The compositor, launcher, lock screen, terminal, and Qt palette cannot
+    # import CSS. Their literals are compared against the manifest by the
+    # desktop contract; this side only proves the manifest is complete.
+    required = {"canvas", "carbon", "hairline", "accent", "accent_ink", "moss",
+                "text", "muted", "success", "warning", "error"}
+    check(required <= set(tokens["color"]),
+          "tokens.json: colour roles are incomplete")
+    check(tokens["geometry"]["focus_ring_px"] == 2,
+          "tokens.json: focus ring is not 2px")
+    check(tokens["motion"]["hover_ms"] < tokens["motion"]["surface_ms"] <
+          tokens["motion"]["window_ms"],
+          "tokens.json: motion durations are not ordered fast to slow")
+
+
 def check_toolkit_theme() -> None:
     for version in ("gtk-3.0", "gtk-4.0"):
         css = (ROOT / "skel" / ".config" / version / "gtk.css").read_text()
         check("border-radius: 0;" in css, f"GTK {version}: corners are not square")
-        check("@define-color accent_color #b4f03a;" in css,
+        check('@import url("../fluorine/tokens.css");' in css,
+              f"GTK {version}: shared tokens are not imported")
+        check("@define-color accent_color @flr_accent;" in css,
               f"GTK {version}: accent token is missing")
+        raw = sorted(set(re.findall(r"#[0-9a-fA-F]{6}", css)))
+        check(not raw, f"GTK {version}: surface colours bypass the token layer: {raw}")
+        check("outline: 2px solid @flr_accent;" in css and
+              "outline-offset: 2px;" in css,
+              f"GTK {version}: keyboard focus ring is not 2px")
         settings = (ROOT / "skel" / ".config" / version / "settings.ini").read_text()
         check("gtk-icon-theme-name=Fluorine" in settings,
               f"GTK {version}: icon theme is not Fluorine")
         check("gtk-font-name=Space Grotesk 11" in settings,
               f"GTK {version}: base font is not 11pt")
+        check("gtk-enable-animations=true" in settings,
+              f"GTK {version}: the motion default is not explicit")
         theme_name = "gtk-theme-name=Adwaita-dark" if version == "gtk-3.0" else "gtk-theme-name=Adwaita"
         check(theme_name in settings,
               f"GTK {version}: dark Adwaita variant is not selected")
@@ -218,6 +253,7 @@ def main() -> int:
     check_required_names()
     check_application_icon_independence()
     check_index()
+    check_tokens()
     check_toolkit_theme()
 
     if failures:
