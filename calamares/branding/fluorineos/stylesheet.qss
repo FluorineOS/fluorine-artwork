@@ -10,7 +10,7 @@
  *   Reactive lime    #b4f03a
  *   Deep moss        #2a3812
  *   Primary text     #e2e8f0
- *   Muted text       #6e7681
+ *   Muted text       #8b949e
  *
  * Every value below is one of those tokens. Hover and pressed states are
  * expressed by swapping tokens rather than by tinting the accent, so the
@@ -62,7 +62,7 @@ QGroupBox {
 }
 
 QGroupBox::title {
-    color: #6e7681;
+    color: #8b949e;
     font-size: 10pt;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -96,7 +96,7 @@ QPushButton:pressed {
 }
 
 QPushButton:disabled {
-    color: #6e7681;
+    color: #8b949e;
     border-color: #1c2229;
     background-color: #0a0d10;
 }
@@ -132,7 +132,7 @@ QPushButton#installButton:disabled,
 QPushButton#finishButton:disabled {
     background-color: #1c2229;
     border-color: #1c2229;
-    color: #6e7681;
+    color: #8b949e;
 }
 
 /* Back button */
@@ -145,7 +145,7 @@ QPushButton#backButton {
 /* Cancel button */
 QPushButton#cancelButton {
     background-color: #0a0d10;
-    color: #6e7681;
+    color: #8b949e;
     border: 2px solid #1c2229;
 }
 
@@ -185,7 +185,7 @@ QTextEdit:disabled,
 QPlainTextEdit:disabled,
 QSpinBox:disabled,
 QDoubleSpinBox:disabled {
-    color: #6e7681;
+    color: #8b949e;
     border-color: #1c2229;
 }
 
@@ -221,7 +221,7 @@ QLabel#mainText {
 
 QLabel#label_subtitle,
 QLabel#subText {
-    color: #6e7681;
+    color: #8b949e;
     font-size: 11pt;
 }
 
@@ -271,7 +271,7 @@ QTableView::item:selected {
 
 QHeaderView::section {
     background-color: #0a0d10;
-    color: #6e7681;
+    color: #8b949e;
     border: none;
     border-bottom: 2px solid #1c2229;
     padding: 4px 8px;
@@ -289,7 +289,7 @@ QScrollBar:vertical {
 }
 
 QScrollBar::handle:vertical {
-    background: #6e7681;
+    background: #8b949e;
     min-height: 24px;
     border-radius: 2px;
 }
@@ -311,7 +311,7 @@ QScrollBar:horizontal {
 }
 
 QScrollBar::handle:horizontal {
-    background: #6e7681;
+    background: #8b949e;
     min-width: 24px;
     border-radius: 2px;
 }
@@ -367,7 +367,7 @@ QRadioButton:focus::indicator {
 
 QCheckBox:disabled,
 QRadioButton:disabled {
-    color: #6e7681;
+    color: #8b949e;
 }
 
 /* ---- Tooltips -------------------------------------------------------------- */
@@ -390,7 +390,7 @@ QTabWidget::pane {
 
 QTabBar::tab {
     background-color: #000000;
-    color: #6e7681;
+    color: #8b949e;
     border: 2px solid #1c2229;
     border-bottom: none;
     padding: 6px 16px;

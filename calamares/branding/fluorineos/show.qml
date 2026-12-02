@@ -9,7 +9,7 @@
  *   hairline      #1c2229
  *   accent        #b4f03a
  *   primary text  #e2e8f0
- *   muted text    #6e7681
+ *   muted text    #8b949e
  *
  * Three slides, plain ASCII, no emojis.
  */
@@ -80,7 +80,7 @@ Presentation {
                     text: "Workspaces occupy SUPER + 1 through 9, and SUPER + Shift moves the focused window between them."
                     font.family: "Space Grotesk"
                     font.pixelSize: 13
-                    color: "#6e7681"
+                    color: "#8b949e"
                 }
             }
         }
@@ -143,7 +143,7 @@ Presentation {
                     text: "Every surface is a plain text file. The compositor reads hyprland.lua, and edits apply after hyprctl reload or the next login."
                     font.family: "Space Grotesk"
                     font.pixelSize: 13
-                    color: "#6e7681"
+                    color: "#8b949e"
                 }
             }
         }
@@ -209,7 +209,7 @@ Presentation {
                     text: "Installation is nearly complete. The system reboots into the greetd login prompt when the copy finishes."
                     font.family: "Space Grotesk"
                     font.pixelSize: 13
-                    color: "#6e7681"
+                    color: "#8b949e"
                 }
             }
         }
