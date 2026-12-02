@@ -1,3 +1,25 @@
+fluorine-artwork (0.9.0) trixie; urgency=medium
+
+  * Keep the lime accent off panel glyphs. The status icons, flr-mode and
+    flr-ctl are monochrome, so Waybar no longer shows the accent on every
+    module; lime is left to the active workspace, hover, focus, and the
+    notification dot.
+  * Draw same-grid icons for the applications the image ships (Mousepad,
+    Zathura, mpv, Swayimg, Galculator, Pavucontrol, File Roller, btop, Blueman,
+    wdisplays) and a dedicated Store glyph. Aliases publish the reverse-DNS and
+    generic role names their desktop entries request, so the launcher no longer
+    mixes Adwaita artwork into the Fluorine family.
+  * Add Fluorine glyphs for the Settings Input, Accessibility, and Notifications
+    rows, which previously fell back to Adwaita icons beside Fluorine ones.
+  * Square GTK surfaces (radius 0), give header bars, tooltips and popovers one
+    carbon treatment, and set the Qt icon theme to Fluorine with menu icons off
+    so GTK and Qt agree on iconography and menu density.
+  * Add tests/design-system-test.py, which regenerates the icon set in a
+    temporary directory, checks every SVG against the 24px grid and stroke
+    rules, verifies required icon names, and asserts the GTK and Qt settings.
+
+ -- gowthvm <gowthamgkofficial@gmail.com>  Wed, 02 Dec 2026 20:10:00 +0530
+
 fluorine-artwork (0.8.4) trixie; urgency=medium
 
   * Apply square, shadow-free GTK surfaces and align the Calamares type and

@@ -3,6 +3,6 @@
     <rect x="3.5" y="4.5" width="17" height="12" stroke="#E2E8F0" stroke-width="1.5"/>
     <line x1="12" y1="16.5" x2="12" y2="20.5" stroke="#E2E8F0" stroke-width="1.5"/>
     <line x1="8" y1="20.5" x2="16" y2="20.5" stroke="#E2E8F0" stroke-width="1.5"/>
-    <line x1="12" y1="4.5" x2="12" y2="16.5" stroke="#B4F03A" stroke-width="2"/>
+    <line x1="12" y1="4.5" x2="12" y2="16.5" stroke="#E2E8F0" stroke-width="1.5"/>
   </g>
 </svg>

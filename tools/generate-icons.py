@@ -6,6 +6,16 @@ geometry uses a 1.5px #E2E8F0 stroke; the single active detail uses a 2px
 #B4F03A stroke or fill. The -symbolic variants replace both colors with
 currentColor so GTK, Waybar, and other toolkit surfaces can recolor them.
 
+Panel glyphs (the status group, flr-mode, and flr-ctl) are deliberately
+monochrome. Waybar paints them at 16px inside every bar module, so a lime
+detail on each one would put the accent on eight glyphs at once. The accent in
+the shell is reserved for state: the active workspace, focus, and the
+notification dot.
+
+Application icons keep one lime detail because they are identity marks in the
+launcher and the icon theme. Missing launcher icons are not invented from
+another family: they are drawn here on the same grid and stroke weights.
+
 Run from the repository root:
 
     python3 tools/generate-icons.py
@@ -49,14 +59,16 @@ def circle(tone, cx, cy, r, stroke=None):
 
 
 ICONS = {
-    # System control: a 2x2 control matrix with the active cell in lime.
+    # System control: a 2x2 control matrix. The active cell is a solid
+    # foreground block rather than a lime outline, because the bar already
+    # carries this glyph at 16px and must not repeat the accent eight times.
     "flr-ctl": (
         "actions",
         [
             rect("primary", 3.5, 3.5, 7, 7, 1.5),
             rect("primary", 13.5, 3.5, 7, 7, 1.5),
             rect("primary", 3.5, 13.5, 7, 7, 1.5),
-            rect("accent", 13.5, 13.5, 7, 7, 2),
+            rect("fill-primary", 13.5, 13.5, 7, 7),
         ],
     ),
     # Workstation mode: one display split into a resting and an active pane.
@@ -66,7 +78,28 @@ ICONS = {
             rect("primary", 3.5, 4.5, 17, 12, 1.5),
             line("primary", 12, 16.5, 12, 20.5, 1.5),
             line("primary", 8, 20.5, 16, 20.5, 1.5),
-            line("accent", 12, 4.5, 12, 16.5, 2),
+            line("primary", 12, 4.5, 12, 16.5, 1.5),
+        ],
+    ),
+    # Application hub: three tiles and one lime add affordance. Distinct from
+    # flr-ctl so the Store no longer borrows the system-menu glyph.
+    "flr-store": (
+        "apps",
+        [
+            rect("primary", 3.5, 3.5, 7, 7, 1.5),
+            rect("primary", 13.5, 3.5, 7, 7, 1.5),
+            rect("primary", 3.5, 13.5, 7, 7, 1.5),
+            line("accent", 17, 14.5, 17, 20.5, 2),
+            line("accent", 14, 17.5, 20, 17.5, 2),
+        ],
+    ),
+    # Development category: a code bracket pair and one lime slash.
+    "flr-dev": (
+        "actions",
+        [
+            polyline("primary", "8.5,7 4,12 8.5,17", 1.5),
+            polyline("primary", "15.5,7 20,12 15.5,17", 1.5),
+            line("accent", 13.5, 6.5, 10.5, 17.5, 2),
         ],
     ),
     # Snapshot manager: a timeline with a selected snapshot marker.
@@ -155,49 +188,49 @@ ICONS = {
             line("accent", 8, 11, 16, 11, 2),
         ],
     ),
-    # Power profile: the standard power ring with a lime stem.
+    # Power profile: the standard power ring. Panel glyphs stay monochrome.
     "flr-power": (
         "status",
         [
             path("primary", "M7.8 6.3 A7 7 0 1 0 16.2 6.3", 1.5),
-            line("accent", 12, 3.5, 12, 10.5, 2),
+            line("primary", 12, 3.5, 12, 10.5, 1.5),
         ],
     ),
-    # Network: three ascending signal bars with the strongest in lime.
+    # Network: three ascending signal bars.
     "flr-network": (
         "status",
         [
             line("primary", 3.5, 20.5, 20.5, 20.5, 1.5),
             line("primary", 5.5, 20.5, 5.5, 16.5, 1.5),
             line("primary", 11.5, 20.5, 11.5, 11.5, 1.5),
-            line("accent", 17.5, 20.5, 17.5, 6.5, 2),
+            line("primary", 17.5, 20.5, 17.5, 6.5, 1.5),
         ],
     ),
-    # Bluetooth: the rune with a lime center node.
+    # Bluetooth: the rune with a solid center node.
     "flr-bluetooth": (
         "status",
         [
             line("primary", 12, 3.5, 12, 20.5, 1.5),
             polyline("primary", "12,3.5 18,8.5 6,16.5", 1.5),
             polyline("primary", "12,20.5 18,15.5 6,7.5", 1.5),
-            rect("fill-accent", 10.5, 10.5, 3, 3),
+            rect("fill-primary", 10.5, 10.5, 3, 3),
         ],
     ),
-    # Audio: a speaker with one lime output arc.
+    # Audio: a speaker with one output arc.
     "flr-audio": (
         "status",
         [
             polygon("primary", "4.5,9.5 8.5,9.5 13.5,5.5 13.5,18.5 8.5,14.5 4.5,14.5", 1.5),
-            path("accent", "M16 9 A4.5 4.5 0 0 1 16 15", 2),
+            path("primary", "M16 9 A4.5 4.5 0 0 1 16 15", 1.5),
         ],
     ),
-    # Battery: an outlined cell with a lime charge level.
+    # Battery: an outlined cell with a solid charge level.
     "flr-battery": (
         "status",
         [
             rect("primary", 3.5, 7.5, 15, 9, 1.5),
             rect("primary", 19, 10.5, 2, 3, 1.5),
-            rect("fill-accent", 6, 10, 7, 4),
+            rect("fill-primary", 6, 10, 7, 4),
         ],
     ),
     # Display layout: one monitor with a lime scan line.
@@ -267,14 +300,14 @@ ICONS = {
             polyline("accent", "7,16 10,12 13,14 17,7", 2),
         ],
     ),
-    # Clock: a dial with a resting hour hand and a lime minute hand.
+    # Clock: a dial with two hands and a solid hub.
     "flr-clock": (
         "status",
         [
             circle("primary", 12, 12, 8.5, 1.5),
             line("primary", 12, 12, 12, 7, 1.5),
-            line("accent", 12, 12, 16.5, 12, 2),
-            circle("fill-accent", 12, 12, 1),
+            line("primary", 12, 12, 16.5, 12, 1.5),
+            circle("fill-primary", 12, 12, 1),
         ],
     ),
     # Update: a download arrow above a tray.
@@ -284,6 +317,107 @@ ICONS = {
             path("primary", "M4.5 15.5 V20.5 H19.5 V15.5", 1.5),
             line("accent", 12, 3.5, 12, 14.5, 2),
             polyline("accent", "8.5,11 12,14.5 15.5,11", 2),
+        ],
+    ),
+    # Text editor: a page with a folded corner and the active line in lime.
+    "mousepad": (
+        "apps",
+        [
+            path("primary", "M6.5 3.5 H15 L19 7.5 V20.5 H6.5 Z", 1.5),
+            polyline("primary", "14.5,3.5 14.5,8 19,8", 1.5),
+            line("primary", 9, 11.5, 16, 11.5, 1.5),
+            line("primary", 9, 15, 16, 15, 1.5),
+            line("accent", 9, 18.5, 14, 18.5, 2),
+        ],
+    ),
+    # Document viewer: an open book with the reading line in lime.
+    "zathura": (
+        "apps",
+        [
+            path("primary", "M12 5.5 C9.5 3.8 6.5 3.5 3.5 4.5 V19.5 C6.5 18.5 9.5 18.8 12 20.5 C14.5 18.8 17.5 18.5 20.5 19.5 V4.5 C17.5 3.5 14.5 3.8 12 5.5 Z", 1.5),
+            line("primary", 12, 5.5, 12, 20.5, 1.5),
+            line("accent", 5.5, 11.5, 9.5, 11.5, 2),
+            line("primary", 14.5, 11.5, 18.5, 11.5, 1.5),
+        ],
+    ),
+    # Media player: a screen with a solid play mark.
+    "mpv": (
+        "apps",
+        [
+            rect("primary", 3.5, 4.5, 17, 15, 1.5),
+            polygon("fill-accent", "10,8.5 16,12 10,15.5"),
+        ],
+    ),
+    # Image viewer: a framed photograph with a lime sun.
+    "swayimg": (
+        "apps",
+        [
+            rect("primary", 3.5, 4.5, 17, 15, 1.5),
+            polyline("primary", "6.5,16 10,12.5 13,15 15.5,11 19.5,16", 1.5),
+            circle("fill-accent", 16.5, 8, 1.4),
+        ],
+    ),
+    # Calculator: a keypad with the display value in lime.
+    "galculator": (
+        "apps",
+        [
+            rect("primary", 5.5, 3.5, 13, 17, 1.5),
+            rect("primary", 8, 6.5, 8, 3, 1.5),
+            line("accent", 9.5, 8, 14.5, 8, 2),
+            line("primary", 8.5, 13.5, 15.5, 13.5, 1.5),
+            line("primary", 8.5, 17, 15.5, 17, 1.5),
+        ],
+    ),
+    # Audio mixer: three faders with the middle track in lime.
+    "pavucontrol": (
+        "apps",
+        [
+            line("primary", 5.5, 3.5, 5.5, 20.5, 1.5),
+            line("primary", 12, 3.5, 12, 20.5, 1.5),
+            line("primary", 18.5, 3.5, 18.5, 20.5, 1.5),
+            rect("primary", 4, 8, 3, 3, 1.5),
+            rect("accent", 10.5, 12.5, 3, 3, 2),
+            rect("primary", 17, 6, 3, 3, 1.5),
+        ],
+    ),
+    # Archive manager: a box with the zip seam in lime.
+    "file-roller": (
+        "apps",
+        [
+            rect("primary", 4.5, 7.5, 15, 13, 1.5),
+            line("primary", 3.5, 7.5, 20.5, 7.5, 1.5),
+            path("primary", "M9.5 7.5 V4.5 H14.5 V7.5", 1.5),
+            line("accent", 12, 9.5, 12, 14.5, 2),
+        ],
+    ),
+    # System monitor: a terminal with three live bars in lime.
+    "btop": (
+        "apps",
+        [
+            rect("primary", 3.5, 4.5, 17, 12, 1.5),
+            line("primary", 12, 16.5, 12, 20.5, 1.5),
+            line("primary", 8, 20.5, 16, 20.5, 1.5),
+            line("accent", 7, 13.5, 7, 10.5, 2),
+            line("accent", 12, 13.5, 12, 8, 2),
+            line("accent", 17, 13.5, 17, 11.5, 2),
+        ],
+    ),
+    # Accessibility: a person with open arms. Used as a symbolic row glyph.
+    "accessibility": (
+        "actions",
+        [
+            circle("primary", 12, 5.5, 2, 1.5),
+            line("primary", 4.5, 9.5, 19.5, 9.5, 1.5),
+            line("primary", 12, 9.5, 12, 14.5, 1.5),
+            polyline("primary", "8,20.5 12,14.5 16,20.5", 1.5),
+        ],
+    ),
+    # Notifications: a bell. Monochrome so the bar dot carries the accent.
+    "notifications": (
+        "status",
+        [
+            path("primary", "M6.5 17.5 H17.5 L15.8 15.2 V10.8 A3.8 3.8 0 0 0 8.2 10.8 V15.2 Z", 1.5),
+            line("primary", 10.5, 20.5, 13.5, 20.5, 1.5),
         ],
     ),
 }
@@ -366,14 +500,47 @@ def write_icon(name, directory, elements):
 
 
 def write_aliases():
+    """Publish the names third-party desktop entries ask for.
+
+    Debian ships several names per application (upstream reverse-DNS and a
+    generic role name). Copying the Fluorine artwork to each name keeps the
+    launcher inside one icon family instead of falling back to Adwaita for a
+    spelling the theme does not know. Each full-colour alias copies its
+    symbolic counterpart too.
+    """
     aliases = {
+        # Applications already installed by the default package set.
         "apps/org.xfce.thunar.svg": "apps/thunar.svg",
-        "apps/org.xfce.thunar-symbolic.svg": "apps/thunar-symbolic.svg",
+        "apps/system-file-manager.svg": "apps/thunar.svg",
+        "apps/org.xfce.mousepad.svg": "apps/mousepad.svg",
+        "apps/org.pwmt.zathura.svg": "apps/zathura.svg",
+        "apps/org.gnome.FileRoller.svg": "apps/file-roller.svg",
+        "apps/utilities-system-monitor.svg": "apps/btop.svg",
+        "apps/multimedia-volume-control.svg": "apps/pavucontrol.svg",
+        "apps/utilities-terminal.svg": "apps/kitty.svg",
+        "apps/accessories-calculator.svg": "apps/galculator.svg",
+        "apps/image-viewer.svg": "apps/swayimg.svg",
+        "apps/multimedia-player.svg": "apps/mpv.svg",
+        "apps/blueman.svg": "status/flr-bluetooth.svg",
+        "apps/wdisplays.svg": "actions/flr-display.svg",
+        # Generic role names that toolkits look up for their own surfaces.
+        "apps/preferences-system.svg": "apps/flr-settings.svg",
+        "apps/preferences-desktop.svg": "apps/flr-settings.svg",
         "apps/web-browser.svg": "apps/browser.svg",
-        "apps/web-browser-symbolic.svg": "apps/browser-symbolic.svg",
+        # Settings-sidebar names that previously fell back to Adwaita.
+        "actions/input-keyboard.svg": "actions/flr-keys.svg",
+        "actions/preferences-desktop-accessibility.svg": "actions/accessibility.svg",
+        "status/preferences-system-notifications.svg": "status/notifications.svg",
     }
     for destination, source in aliases.items():
-        shutil.copyfile(THEME / "scalable" / source, THEME / "scalable" / destination)
+        source_path = THEME / "scalable" / source
+        destination_path = THEME / "scalable" / destination
+        symbolic_destination = destination_path.with_name(
+            destination_path.stem + "-symbolic.svg"
+        )
+        symbolic_source = source_path.with_name(source_path.stem + "-symbolic.svg")
+        shutil.copyfile(source_path, destination_path)
+        shutil.copyfile(symbolic_source, symbolic_destination)
 
 
 def main():

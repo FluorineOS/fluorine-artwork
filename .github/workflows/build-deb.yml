@@ -40,7 +40,11 @@ jobs:
             dpkg-dev \
             gtk-update-icon-cache \
             librsvg2-bin \
+            python3 \
             shellcheck
+
+      - name: Validate the design system
+        run: python3 tests/design-system-test.py
 
       - name: Lint the shell scripts
         run: |

@@ -6,10 +6,14 @@
  */
 
 * {
-    border-radius: 2px;
+    border-radius: 0;
     box-shadow: none;
     text-shadow: none;
 }
+
+@define-color tooltip_bg_color #0a0d10;
+@define-color tooltip_fg_color #e2e8f0;
+@define-color headerbar_backdrop_color #0a0d10;
 
 @define-color accent_color #b4f03a;
 @define-color accent_bg_color #b4f03a;
@@ -44,3 +48,37 @@
 @define-color success_color #3fb950;
 @define-color warning_color #d29922;
 @define-color error_color #f85149;
+
+/* Shell surfaces. Adwaita supplies widget behaviour; these rules keep the
+ * chrome geometry on the same square, hairline system as the compositor. */
+headerbar {
+    background-color: #0a0d10;
+    border-bottom: 1px solid #1c2229;
+    box-shadow: none;
+}
+
+headerbar:backdrop {
+    background-color: #0a0d10;
+}
+
+tooltip {
+    background-color: #0a0d10;
+    color: #e2e8f0;
+    border: 1px solid #1c2229;
+    padding: 4px 8px;
+}
+
+popover > contents {
+    background-color: #0a0d10;
+    border: 1px solid #1c2229;
+}
+
+entry:focus-within,
+spinbutton:focus-within,
+button:focus-visible,
+checkbutton:focus-visible,
+radiobutton:focus-visible,
+switch:focus-visible {
+    outline: 1px solid #b4f03a;
+    outline-offset: 1px;
+}

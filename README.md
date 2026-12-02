@@ -14,7 +14,7 @@ Calamares branding, and GTK, Qt, and gsettings defaults.
 | --- | --- |
 | `/usr/share/backgrounds/fluorineos/` | 3840x2160 SVG wallpapers |
 | `/usr/share/backgrounds/fluorine/` | 3840x2160 PNG wallpapers |
-| `/usr/share/icons/Fluorine/` | Fluorine SVG icon theme |
+| `/usr/share/icons/Fluorine/` | Fluorine 24px icon theme, including default-application and panel glyphs |
 | `/usr/share/plymouth/themes/fluorine/` | Plymouth boot splash |
 | `/usr/share/grub/themes/fluorine/` | GRUB2 boot menu theme |
 | `/usr/share/fastfetch/` | fastfetch configuration and logo |
@@ -25,6 +25,28 @@ Calamares branding, and GTK, Qt, and gsettings defaults.
 | `/etc/skel/.config/qt6ct/` | Qt 6 defaults |
 | `/etc/dconf/db/local.d/00-fluorine-appearance` | System appearance defaults |
 | `/etc/fonts/conf.d/50-fluorineos-alias.conf` | FluorineOS font aliases |
+
+## Icon System
+
+Every icon is drawn on a 24x24 grid with 2px padding, square caps and mitred
+joins. Primary geometry uses a 1.5px `#E2E8F0` stroke; one active detail uses a
+2px `#B4F03A` stroke or fill. The `-symbolic` variants replace both colours with
+`currentColor`, so GTK recolours them for the row or button state.
+
+Panel glyphs are an exception: the status group, `flr-mode`, and `flr-ctl` are
+monochrome. Waybar paints them at 16px in every module, and a lime detail on
+each would put the accent across the whole bar. Application icons keep one lime
+detail because they are identity marks in the launcher.
+
+The theme inherits `Adwaita,hicolor` for icons the desktop does not draw (file
+manager content, file-type and device icons). Application artwork is not a
+blanket replacement: the names in `tools/generate-icons.py` are the ones the
+image's own desktop entries and Settings rows request, including the reverse-DNS
+spellings and generic role names listed in `write_aliases()`.
+
+Run `python3 tests/design-system-test.py` after changing an icon, a theme file,
+or a toolkit setting. It regenerates the icons in a temporary directory and fails
+if the committed artwork, the index, or the GTK/Qt configuration drifts.
 
 ## Install
 
@@ -40,7 +62,7 @@ Requires `dpkg-dev`, `debhelper`, and `librsvg2-bin` on Debian 13 `amd64`.
 git clone https://github.com/FluorineOS/fluorine-artwork.git
 cd fluorine-artwork
 dpkg-buildpackage -us -uc -b
-dpkg-deb -c ../fluorine-artwork_0.8.2_all.deb
+dpkg-deb -c ../fluorine-artwork_0.9.0_all.deb
 ```
 
 ## License
