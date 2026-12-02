@@ -51,6 +51,19 @@ REQUIRED_ICONS = {
     "apps/btop",
     "apps/utilities-system-monitor",
     "apps/blueman",
+    "apps/blueman-device",
+    "apps/wdisplays",
+    "apps/network.cycles.wdisplays",
+    "apps/help",
+    "apps/org.gnome.Yelp",
+    "apps/install-debian",
+    "apps/calamares",
+    "apps/drive-removable",
+    "apps/org.xfce.volman",
+    "apps/xarchiver",
+    "apps/gvim",
+    "apps/preferences-desktop-theme",
+    "apps/preferences-desktop-theme-global",
     "apps/browser",
     "apps/web-browser",
     "apps/system-file-manager",
@@ -140,6 +153,20 @@ def check_required_names() -> None:
                   f"required icon missing: {name}{suffix}.svg")
 
 
+def check_application_icon_independence() -> None:
+    # Application identities must not be overwritten by the smaller shell
+    # glyph that happens to share their name. The launcher renders app icons at
+    # a larger optical size than the Waybar status cluster.
+    for app_icon, shell_glyph in (
+        ("apps/blueman", "status/flr-bluetooth"),
+        ("apps/wdisplays", "actions/flr-display"),
+    ):
+        app_text = (THEME / "scalable" / f"{app_icon}.svg").read_text()
+        glyph_text = (THEME / "scalable" / f"{shell_glyph}.svg").read_text()
+        check(app_text != glyph_text,
+              f"application icon {app_icon} was replaced by shell glyph {shell_glyph}")
+
+
 def check_index() -> None:
     index = (THEME / "index.theme").read_text()
     check("Inherits=Adwaita,hicolor" in index, "icon theme must inherit Adwaita,hicolor")
@@ -158,6 +185,9 @@ def check_toolkit_theme() -> None:
               f"GTK {version}: icon theme is not Fluorine")
         check("gtk-font-name=Space Grotesk 11" in settings,
               f"GTK {version}: base font is not 11pt")
+        theme_name = "gtk-theme-name=Adwaita-dark" if version == "gtk-3.0" else "gtk-theme-name=Adwaita"
+        check(theme_name in settings,
+              f"GTK {version}: dark Adwaita variant is not selected")
 
     for version in ("qt5ct", "qt6ct"):
         conf = (ROOT / "skel" / ".config" / version / f"{version}.conf").read_text()
@@ -171,6 +201,7 @@ def main() -> int:
     check_committed_icons_match_generator()
     check_geometry()
     check_required_names()
+    check_application_icon_independence()
     check_index()
     check_toolkit_theme()
 

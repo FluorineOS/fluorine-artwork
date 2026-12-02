@@ -1,3 +1,19 @@
+fluorine-artwork (0.9.1) trixie; urgency=medium
+
+  * Give the launcher complete Fluorine coverage. blueman, wdisplays, help,
+    the installer and removable-media settings now have app-grid glyphs, and
+    every visible desktop entry resolves inside the Fluorine theme instead of
+    falling back to Adwaita's multicolour icons.
+  * Stop overwriting the Blueman and wdisplays application icons with the
+    smaller shell status glyphs. The status cluster keeps its monochrome
+    variants; app surfaces keep their own identity marks.
+  * Select Adwaita-dark for GTK 3. The previous Adwaita name plus the dark
+    preference was ignored by Thunar, which opened light against the AMOLED
+    desktop. GTK 4 keeps Adwaita with the dark preference, where the separate
+    variant does not exist.
+
+ -- gowthvm <gowthamgkofficial@gmail.com>  Wed, 02 Dec 2026 21:20:00 +0530
+
 fluorine-artwork (0.9.0) trixie; urgency=medium
 
   * Keep the lime accent off panel glyphs. The status icons, flr-mode and

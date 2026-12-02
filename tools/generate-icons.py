@@ -402,6 +402,55 @@ ICONS = {
             line("accent", 17, 13.5, 17, 11.5, 2),
         ],
     ),
+    # Bluetooth: the rune with one lime link detail for application surfaces.
+    "blueman": (
+        "apps",
+        [
+            line("primary", 12, 3.5, 12, 20.5, 1.5),
+            polyline("primary", "12,3.5 18,8.5 6,16.5", 1.5),
+            polyline("primary", "12,20.5 18,15.5 6,7.5", 1.5),
+            rect("accent", 10.5, 10.5, 3, 3),
+        ],
+    ),
+    # Display layout: two panes with the active pane in lime.
+    "wdisplays": (
+        "apps",
+        [
+            rect("primary", 3.5, 4.5, 17, 12, 1.5),
+            line("primary", 12, 4.5, 12, 16.5, 1.5),
+            rect("fill-accent", 14, 9, 4, 4),
+            line("primary", 12, 16.5, 12, 20.5, 1.5),
+            line("primary", 8, 20.5, 16, 20.5, 1.5),
+        ],
+    ),
+    # Help: a question mark with one lime terminal dot.
+    "help": (
+        "apps",
+        [
+            path("primary", "M8.5 9 C8.5 5.5 15.5 5.5 15.5 9.5 C15.5 12 12 12.5 12 15", 1.5),
+            rect("accent", 10.8, 17, 2.4, 2.4),
+        ],
+    ),
+    # Installer: a download arrow entering a drive tray.
+    "install-debian": (
+        "apps",
+        [
+            rect("primary", 3.5, 14.5, 17, 6, 1.5),
+            line("primary", 12, 4.5, 12, 12.5, 1.5),
+            polyline("accent", "8.5,9 12,12.5 15.5,9", 2),
+            line("primary", 6.5, 17.5, 17.5, 17.5, 1.5),
+        ],
+    ),
+    # Removable media: a drive with one lime activity slot.
+    "drive-removable": (
+        "apps",
+        [
+            rect("primary", 3.5, 7.5, 17, 9, 1.5),
+            line("primary", 6, 16.5, 6, 19.5, 1.5),
+            line("primary", 18, 16.5, 18, 19.5, 1.5),
+            line("accent", 7, 12, 17, 12, 2),
+        ],
+    ),
     # Accessibility: a person with open arms. Used as a symbolic row glyph.
     "accessibility": (
         "actions",
@@ -521,8 +570,15 @@ def write_aliases():
         "apps/accessories-calculator.svg": "apps/galculator.svg",
         "apps/image-viewer.svg": "apps/swayimg.svg",
         "apps/multimedia-player.svg": "apps/mpv.svg",
-        "apps/blueman.svg": "status/flr-bluetooth.svg",
-        "apps/wdisplays.svg": "actions/flr-display.svg",
+        "apps/blueman-device.svg": "apps/blueman.svg",
+        "apps/network.cycles.wdisplays.svg": "apps/wdisplays.svg",
+        "apps/xarchiver.svg": "apps/file-roller.svg",
+        "apps/gvim.svg": "apps/mousepad.svg",
+        "apps/preferences-desktop-theme.svg": "apps/flr-settings.svg",
+        "apps/preferences-desktop-theme-global.svg": "apps/flr-settings.svg",
+        "apps/org.xfce.volman.svg": "apps/drive-removable.svg",
+        "apps/org.gnome.Yelp.svg": "apps/help.svg",
+        "apps/calamares.svg": "apps/install-debian.svg",
         # Generic role names that toolkits look up for their own surfaces.
         "apps/preferences-system.svg": "apps/flr-settings.svg",
         "apps/preferences-desktop.svg": "apps/flr-settings.svg",
