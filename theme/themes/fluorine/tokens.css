@@ -1,0 +1,30 @@
+/* FluorineOS semantic colour tokens.
+ *
+ * This is the only place a surface colour is defined. GTK 3, GTK 4, Waybar,
+ * SwayNotificationCenter, and the Flr applications import this file from
+ * ~/.config/fluorine/tokens.css; Fuzzel, Hyprland, hyprlock, Kitty, and Qt use
+ * the same values in formats that cannot import CSS and are checked against
+ * theme/tokens.json by the design-system contract.
+ *
+ * A surface stylesheet must not contain a raw hex colour. If a new state needs
+ * a colour, add a semantic token here and document its role in DESIGN_SYSTEM.md.
+ */
+
+/* Canvas and elevated surfaces. */
+@define-color flr_canvas #000000;
+@define-color flr_carbon #0a0d10;
+@define-color flr_hairline #1c2229;
+
+/* The one accent, and the ink that sits on it. */
+@define-color flr_accent #b4f03a;
+@define-color flr_accent_ink #000000;
+@define-color flr_moss #2a3812;
+
+/* Content. */
+@define-color flr_text #e2e8f0;
+@define-color flr_muted #8b949e;
+
+/* Functional state, always paired with a label or icon. */
+@define-color flr_success #3fb950;
+@define-color flr_warning #d29922;
+@define-color flr_error #f85149;
