@@ -6,10 +6,10 @@ componentName:        fluorineos
 strings:
   productName:        FluorineOS
   shortProductName:   FluorineOS
-  version:            0.3.0
-  shortVersion:       0.3.0
-  versionedName:      FluorineOS 0.3.0
-  shortVersionedName: FluorineOS 0.3.0
+  version:            0.4.0
+  shortVersion:       0.4.0
+  versionedName:      FluorineOS 0.4.0
+  shortVersionedName: FluorineOS 0.4.0
   bootloaderEntryName: FluorineOS
   productUrl:         https://github.com/FluorineOS
   supportUrl:         https://github.com/FluorineOS/fluorine/tree/main/docs
